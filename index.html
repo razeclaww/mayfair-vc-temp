@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Visiting Cards – KAY INTERNATIONAL &amp; KASHMIR ARTS</title>
+<style>
+  :root {
+    /* Page */
+    --page-bg: #e5e3de;
+    --page-ink: #2b2622;
+    --page-muted: #6b6259;
+
+    /* Card 1: KAY INTERNATIONAL */
+    --cream: #f3eee2;
+    --gold: #c9942c;
+    --gold-soft: #d9a94a;
+    --ink: #2b2622;
+    --ink-soft: #4a443e;
+    --purple: #8d2a80;
+    --olive: #c9b44c;
+
+    /* Card 2: KASHMIR ARTS */
+    --paper: #f6f6f7;
+    --grey: #5f6068;
+    --grey-soft: #74757d;
+    --magenta: #c0205f;
+    --sans: "Segoe UI", Arial, Helvetica, "Noto Sans", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font-family: var(--sans);
+    padding: 36px 16px 56px;
+  }
+
+  .page-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .page-header {
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .page-header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--page-muted);
+  }
+
+  .vc-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .vc-title {
+    width: 100%;
+    max-width: 760px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--page-ink);
+    border-bottom: 2px solid rgba(43, 38, 34, 0.18);
+    padding-bottom: 6px;
+  }
+
+  .stage {
+    width: 760px;
+    height: 434px;
+    flex: none;
+  }
+
+  /* =========================================================
+     CARD 1: KAY INTERNATIONAL
+     ========================================================= */
+  .vc-kay .card {
+    position: relative;
+    width: 760px;
+    height: 434px;
+    transform-origin: top left;
+    background: var(--cream);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.14);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+    isolation: isolate;
+  }
+
+  .vc-kay .cluster {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+  }
+  .vc-kay .cluster span {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.72;
+  }
+  .vc-kay .cluster--top-right { top: -95px; right: -85px; }
+  .vc-kay .cluster--bottom-left { bottom: -110px; left: -95px; }
+
+  .vc-kay .cluster--top-right .c1 { width: 170px; height: 170px; top: 8px; left: 78px; background: #b9a1a8; }
+  .vc-kay .cluster--top-right .c2 { width: 175px; height: 175px; top: -20px; left: 138px; background: #d8c56a; }
+  .vc-kay .cluster--top-right .c3 { width: 160px; height: 160px; top: 78px; left: 30px; background: #eda368; }
+  .vc-kay .cluster--top-right .c4 { width: 140px; height: 140px; top: 82px; left: 150px; background: #d9dda6; }
+
+  .vc-kay .cluster--bottom-left .c1 { width: 160px; height: 160px; top: 30px; left: 8px; background: #d9dda6; }
+  .vc-kay .cluster--bottom-left .c2 { width: 175px; height: 175px; top: 22px; left: 70px; background: #eda368; }
+  .vc-kay .cluster--bottom-left .c3 { width: 145px; height: 145px; top: 92px; left: 18px; background: #d6df72; }
+  .vc-kay .cluster--bottom-left .c4 { width: 150px; height: 150px; top: 40px; left: 92px; background: #b9a1a8; }
+
+  .vc-kay .corner { position: absolute; width: 150px; height: 150px; pointer-events: none; }
+  .vc-kay .corner i {
+    position: absolute;
+    display: block;
+    border: 0 solid var(--gold);
+  }
+  .vc-kay .corner--tl { top: 34px; left: 36px; }
+  .vc-kay .corner--tl i.outer { top: 0; left: 0; width: 140px; height: 135px; border-top-width: 3px; border-left-width: 3px; }
+  .vc-kay .corner--tl i.inner { top: 7px; left: 7px; width: 126px; height: 121px; border-top-width: 2px; border-left-width: 2px; border-color: var(--gold-soft); }
+
+  .vc-kay .corner--br { bottom: 30px; right: 34px; }
+  .vc-kay .corner--br i.outer { bottom: 0; right: 0; width: 150px; height: 140px; border-bottom-width: 3px; border-right-width: 3px; }
+  .vc-kay .corner--br i.inner { bottom: 7px; right: 7px; width: 136px; height: 126px; border-bottom-width: 2px; border-right-width: 2px; border-color: var(--gold-soft); }
+
+  .vc-kay .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 60px 24px;
+  }
+
+  .vc-kay .tagline {
+    font-size: 21px;
+    letter-spacing: 0.2px;
+    color: var(--ink-soft);
+    line-height: 1.2;
+  }
+
+  .vc-kay .logo {
+    margin-top: 10px;
+    width: 94px;
+    height: 94px;
+  }
+
+  .vc-kay .name {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+  }
+
+  .vc-kay .company {
+    margin-top: 3px;
+    font-family: Arial, Helvetica, "Noto Sans", sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    letter-spacing: 0.4px;
+    color: #262019;
+    line-height: 1.05;
+  }
+
+  .vc-kay .dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .vc-kay .dots i { display: block; border-radius: 50%; }
+  .vc-kay .dots .d1 { width: 7px; height: 7px; background: var(--olive); }
+  .vc-kay .dots .d2 { width: 9px; height: 9px; background: #c0562f; }
+  .vc-kay .dots .d3 { width: 11px; height: 11px; background: #3b3733; }
+
+  .vc-kay .contact {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+  .vc-kay .contact .addr { color: #6b6259; }
+  .vc-kay .contact a { color: #6b6259; text-decoration: none; }
+  .vc-kay .contact a:hover { color: var(--purple); text-decoration: underline; }
+  .vc-kay .contact .mobile {
+    font-style: italic;
+    color: #55677a;
+    font-size: 22px;
+  }
+  .vc-kay .contact .mobile a { color: inherit; }
+  .vc-kay .contact .email { font-family: Georgia, "Times New Roman", serif; }
+
+  /* =========================================================
+     CARD 2: KASHMIR ARTS
+     ========================================================= */
+  .vc-kashmir .card {
+    position: relative;
+    width: 760px;
+    height: 434px;
+    transform-origin: top left;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+      var(--paper);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: var(--grey);
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 34px 22px;
+  }
+
+  .vc-kashmir .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grey-soft);
+  }
+
+  .vc-kashmir .contact a,
+  .vc-kashmir .offices a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .vc-kashmir .contact a:hover,
+  .vc-kashmir .offices a:hover { color: var(--magenta); text-decoration: underline; }
+
+  .vc-kashmir .contact .row { display: flex; gap: 6px; }
+  .vc-kashmir .contact .label { width: 54px; flex: none; }
+  .vc-kashmir .contact .emails { display: flex; flex-direction: column; gap: 0; }
+
+  .vc-kashmir .offices {
+    text-align: right;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--grey-soft);
+  }
+  .vc-kashmir .offices .line {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .vc-kashmir .offices .label { width: 76px; text-align: left; }
+
+  .vc-kashmir .middle {
+    text-align: center;
+    color: var(--grey);
+  }
+  .vc-kashmir .name {
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    line-height: 1.1;
+    color: #55565e;
+  }
+  .vc-kashmir .role {
+    margin-top: 6px;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: var(--grey-soft);
+  }
+  .vc-kashmir .award {
+    margin-top: 20px;
+    font-size: 15px;
+    letter-spacing: 1.6px;
+    color: #55565e;
+  }
+
+  .vc-kashmir .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .vc-kashmir .company { line-height: 1.35; }
+  .vc-kashmir .company .brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--magenta);
+  }
+  .vc-kashmir .company .note {
+    font-size: 11.5px;
+    color: var(--magenta);
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+  .vc-kashmir .company .addr {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--grey-soft);
+  }
+
+  .vc-kashmir .person {
+    text-align: right;
+    line-height: 1.4;
+  }
+  .vc-kashmir .person .pname {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #55565e;
+  }
+  .vc-kashmir .person .phone {
+    margin-top: 2px;
+    font-size: 16px;
+    color: var(--grey-soft);
+  }
+  .vc-kashmir .person .phone a { color: inherit; text-decoration: none; }
+  .vc-kashmir .person .phone a:hover { color: var(--magenta); text-decoration: underline; }
+
+  @media print {
+    @page { size: 3.5in 2in; margin: 0; }
+    body { background: none; padding: 0; }
+    .page-header, .vc-title { display: none; }
+    .page-wrap { gap: 0; }
+    .stage { width: 3.5in !important; height: 2in !important; page-break-after: always; }
+    .stage:last-child { page-break-after: auto; }
+    .card { box-shadow: none; transform: scale(0.4421) !important; }
+    .vc-kay .card { border-radius: 0.14in; }
+  }
+</style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <h1>Digital Visiting Cards</h1>
+      <p>Side-by-page preview of both cards</p>
+    </header>
+
+    <!-- Visiting Card 1 -->
+    <section class="vc-section vc-kay" aria-labelledby="title-kay">
+      <h2 class="vc-title" id="title-kay">Visiting Card 1: KAY INTERNATIONAL – Rashid Ansari</h2>
+      <div class="stage">
+        <main class="card" aria-label="Business card of Rashid Ansari, KAY INTERNATIONAL">
+          <div class="cluster cluster--top-right" aria-hidden="true">
+            <span class="c1"></span><span class="c4"></span><span class="c2"></span><span class="c3"></span>
+          </div>
+          <div class="cluster cluster--bottom-left" aria-hidden="true">
+            <span class="c1"></span><span class="c4"></span><span class="c3"></span><span class="c2"></span>
+          </div>
+
+          <div class="corner corner--tl" aria-hidden="true"><i class="outer"></i><i class="inner"></i></div>
+          <div class="corner corner--br" aria-hidden="true"><i class="outer"></i><i class="inner"></i></div>
+
+          <div class="content">
+            <p class="tagline">Carpet Manufacturer &amp; Exporter</p>
+
+            <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="KAY INTERNATIONAL logo">
+              <g fill="#8d2a80">
+                <rect x="10" y="10" width="28" height="28"/>
+                <rect x="82" y="10" width="28" height="28"/>
+                <rect x="10" y="46" width="28" height="28"/>
+                <rect x="46" y="46" width="28" height="28"/>
+                <rect x="82" y="46" width="28" height="28"/>
+                <rect x="46" y="82" width="28" height="28"/>
+                <rect x="38" y="19" width="8" height="10"/>
+                <rect x="20" y="38" width="10" height="8"/>
+                <rect x="56" y="38" width="10" height="8"/>
+                <rect x="38" y="56" width="8" height="10"/>
+                <rect x="92" y="38" width="8" height="8"/>
+              </g>
+              <g fill="#c2cf3c">
+                <rect x="46" y="10" width="28" height="28"/>
+                <rect x="10" y="82" width="28" height="28"/>
+                <rect x="82" y="82" width="28" height="28"/>
+                <rect x="52" y="52" width="16" height="16"/>
+              </g>
+            </svg>
+
+            <h3 class="name">Rashid Ansari</h3>
+            <p class="company">KAY INTERNATIONAL</p>
+
+            <div class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+
+            <div class="contact">
+              <div class="addr">Station Road, Bhadohi, U.P., India – 221401</div>
+              <div><a href="https://www.kayinternational.net" target="_blank" rel="noopener">www.kayinternational.net</a></div>
+              <div class="mobile">Mobile <a href="tel:+919839055358">+91 98390 55358</a></div>
+              <div class="email"><a href="mailto:kay@kayinternational.net">kay@kayinternational.net</a></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- Visiting Card 2 -->
+    <section class="vc-section vc-kashmir" aria-labelledby="title-kashmir">
+      <h2 class="vc-title" id="title-kashmir">Visiting Card 2: KASHMIR ARTS – Rajiv Sachdev</h2>
+      <div class="stage">
+        <main class="card" aria-label="Business card of Rajiv Sachdev, Partner, Kashmir Arts">
+          <header class="top">
+            <div class="contact">
+              <div class="row"><span class="label">Mob:</span><a href="tel:+919810137013">+91 98101 37013</a></div>
+              <div class="row"><span class="label">E-mail:</span><span class="emails">
+                <a href="mailto:kashmirarts@hotmail.com">kashmirarts@hotmail.com</a>
+                <a href="mailto:varunsachdev@hotmail.com">varunsachdev@hotmail.com</a>
+              </span></div>
+            </div>
+
+            <div class="offices">
+              <div class="line"><span class="label">Head Office</span><span>:</span><a href="tel:+911125884390">+91 11 2588 4390</a></div>
+              <div class="line"><span class="label">&amp;</span><span>:</span><a href="tel:+911125884631">+91 11 2588 4631</a></div>
+              <div class="line"><span class="label">Show Room</span><span>:</span><a href="tel:+911125885632">+91 11 2588 5632</a></div>
+            </div>
+          </header>
+
+          <section class="middle">
+            <h3 class="name">RAJIV SACHDEV</h3>
+            <p class="role">PARTNER</p>
+            <p class="award">GOLD MEDALIST FOR THE HIGHEST EXPORTS IN CARPETS</p>
+          </section>
+
+          <footer class="bottom">
+            <div class="company">
+              <div class="brand">KASHMIR ARTS</div>
+              <div class="note">(A Govt. Recognised Golden Trading House)</div>
+              <div class="addr">11/16, EAST PATEL NAGAR,<br>NEW DELHI – 110008</div>
+            </div>
+            <div class="person">
+              <div class="pname">VARUN SACHDEV</div>
+              <div class="phone"><a href="tel:+919810147557">+91 98101 47557</a></div>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var sections = document.querySelectorAll('.vc-section');
+      function fitAll() {
+        sections.forEach(function (sec) {
+          var stage = sec.querySelector('.stage');
+          var card = sec.querySelector('.card');
+          var avail = sec.clientWidth;
+          var s = Math.min(1, avail / 760);
+          card.style.transform = 'scale(' + s + ')';
+          stage.style.width = (760 * s) + 'px';
+          stage.style.height = (434 * s) + 'px';
+        });
+      }
+      window.addEventListener('resize', fitAll);
+      fitAll();
+    })();
+  </script>
+</body>
+</html>
